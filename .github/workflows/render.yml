@@ -45,6 +45,7 @@ jobs:
 
       # cópia leve deste repositório (só a pasta .github, sem baixar os vídeos antigos): o vídeo longo entra aqui por git push
       - name: Baixar este repositório (para subir o vídeo longo)
+        continue-on-error: true   # se falhar, o vídeo sai igual e o upload usa a API (o caminho de antes)
         uses: actions/checkout@v4
         with:
           path: midia
